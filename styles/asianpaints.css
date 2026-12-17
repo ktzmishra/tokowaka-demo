@@ -1,0 +1,213 @@
+/*
+ * Asian Paints look for demo pages: loaded only for pages with the metadata "Template: asianpaints".
+ * Colours, font and layout follow asianpaints.com's blog pages; nothing here affects other pages.
+ */
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+
+body.asianpaints {
+  --background-color: #fff;
+  --light-color: #f8f8f8;
+  --dark-color: #75787b;
+  --text-color: #232426;
+  --link-color: #431a80;
+  --link-hover-color: #5e25b2;
+  --ap-purple: #431a80;
+  --ap-purple-light: #f0e6ff;
+  --ap-border: #d8d8d8;
+  --body-font-family: manrope, 'Helvetica Neue', arial, sans-serif;
+  --heading-font-family: manrope, 'Helvetica Neue', arial, sans-serif;
+  --body-font-size-m: 17px;
+  --body-font-size-s: 15px;
+  --body-font-size-xs: 13px;
+  --heading-font-size-xxl: 36px;
+  --heading-font-size-xl: 30px;
+  --heading-font-size-l: 24px;
+  --heading-font-size-m: 20px;
+  --heading-font-size-s: 18px;
+  --heading-font-size-xs: 16px;
+  --nav-height: 72px;
+
+  line-height: 1.65;
+}
+
+body.asianpaints h1,
+body.asianpaints h2,
+body.asianpaints h3 {
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.3;
+  color: #232426;
+}
+
+body.asianpaints main > .section > div {
+  max-width: 860px;
+}
+
+/* article: title, author line and hero image */
+body.asianpaints main h1 {
+  margin-top: 32px;
+}
+
+body.asianpaints main h1 + p > em,
+body.asianpaints main h1 + p em:only-child {
+  display: inline-block;
+  font-style: normal;
+  font-size: var(--body-font-size-xs);
+  color: #75787b;
+  border-left: 3px solid var(--ap-purple);
+  padding-left: 10px;
+}
+
+body.asianpaints main .default-content-wrapper picture img {
+  width: 100%;
+  border-radius: 16px;
+}
+
+body.asianpaints main h2 {
+  margin-top: 40px;
+  padding-top: 8px;
+}
+
+body.asianpaints main ul li::marker {
+  color: var(--ap-purple);
+}
+
+/* "In this article": the contents list the learnings recommend */
+body.asianpaints main .ap-contents-title {
+  margin: 28px 0 0;
+  padding: 16px 20px 4px;
+  background: var(--light-color);
+  border: 1px solid var(--ap-border);
+  border-bottom: 0;
+  border-radius: 12px 12px 0 0;
+  font-size: var(--heading-font-size-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ap-purple);
+}
+
+body.asianpaints main .ap-contents-list {
+  margin: 0 0 24px;
+  padding: 4px 20px 16px 40px;
+  background: var(--light-color);
+  border: 1px solid var(--ap-border);
+  border-top: 0;
+  border-radius: 0 0 12px 12px;
+}
+
+body.asianpaints main .ap-contents-list a {
+  color: var(--ap-purple);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* buttons: Asian Paints purple pill */
+body.asianpaints a.button:any-link {
+  background-color: var(--ap-purple);
+  border: 2px solid var(--ap-purple);
+  border-radius: 8px;
+  color: #fff;
+  font-family: var(--body-font-family);
+  font-weight: 700;
+  padding: 8px 22px;
+}
+
+body.asianpaints a.button:hover,
+body.asianpaints a.button:focus {
+  background-color: #5e25b2;
+  border-color: #5e25b2;
+}
+
+/* expert painting banner (a Columns block in the article), styled like the tested banner */
+body.asianpaints main .columns {
+  border: 1px solid #ddd;
+  border-radius: 20px;
+  padding: 20px;
+  margin: 8px 0 30px;
+  background: #fff;
+}
+
+body.asianpaints main .columns > div {
+  align-items: center;
+  gap: 24px;
+}
+
+body.asianpaints main .columns > div > .columns-img-col {
+  flex: 0 0 34%;
+}
+
+body.asianpaints main .columns > div > .columns-img-col img {
+  max-height: 220px;
+  object-fit: contain;
+  border-radius: 12px;
+}
+
+body.asianpaints main .columns h2,
+body.asianpaints main .columns h3,
+body.asianpaints main .columns h4 {
+  margin: 0 0 6px;
+  padding: 0;
+  font-size: var(--heading-font-size-m);
+  color: var(--ap-purple);
+}
+
+body.asianpaints main .columns p {
+  margin: 4px 0;
+  font-size: var(--body-font-size-s);
+}
+
+/* header */
+body.asianpaints header nav {
+  font-family: var(--body-font-family);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+body.asianpaints header nav .nav-brand img {
+  height: 40px;
+  width: auto;
+}
+
+body.asianpaints header nav .nav-brand p {
+  margin: 0;
+  line-height: 0;
+}
+
+body.asianpaints header nav .nav-tools a:any-link {
+  display: inline-block;
+  background: var(--ap-purple);
+  color: #fff;
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* footer */
+body.asianpaints footer {
+  background: var(--light-color);
+  border-top: 1px solid var(--ap-border);
+  font-size: var(--body-font-size-xs);
+}
+
+body.asianpaints footer a:any-link {
+  color: #232426;
+}
+
+body.asianpaints footer .footer img {
+  height: 36px;
+  width: auto;
+}
+
+@media (width < 900px) {
+  body.asianpaints header nav .nav-brand img {
+    height: 32px;
+  }
+
+  body.asianpaints header nav .nav-tools a:any-link {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+}

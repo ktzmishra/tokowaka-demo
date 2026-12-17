@@ -11,6 +11,7 @@ import {
   loadSection,
   loadSections,
   loadCSS,
+  toClassName,
 } from './aem.js';
 
 /**
@@ -72,6 +73,23 @@ function buildAutoBlocks(main) {
 }
 
 /**
+ * Asian Paints demo pages (metadata "Template: asianpaints"): give headings an id when they lack one, so
+ * contents links jump to them, and mark the "In this article" contents list so it is styled as on asianpaints.com.
+ * @param {Element} main The container element
+ */
+function decorateAsianPaints(main) {
+  if (!document.body.classList.contains('asianpaints')) return;
+  main.querySelectorAll('h2, h3').forEach((heading) => {
+    if (!heading.id) heading.id = toClassName(heading.textContent);
+    if (heading.textContent.trim().toLowerCase() === 'in this article') {
+      heading.classList.add('ap-contents-title');
+      const list = heading.nextElementSibling;
+      if (list && list.tagName === 'UL') list.classList.add('ap-contents-list');
+    }
+  });
+}
+
+/**
  * Decorates the main element.
  * @param {Element} main The main element
  */
@@ -81,6 +99,7 @@ export function decorateMain(main) {
   decorateButtons(main);
   decorateIcons(main);
   buildAutoBlocks(main);
+  decorateAsianPaints(main);
   decorateSections(main);
   decorateBlocks(main);
 }
@@ -92,6 +111,10 @@ export function decorateMain(main) {
 async function loadEager(doc) {
   document.documentElement.lang = 'en';
   decorateTemplateAndTheme();
+  if (document.body.classList.contains('asianpaints')) {
+    // Asian Paints look for demo pages (metadata "Template: asianpaints"); other pages are unaffected
+    await loadCSS(`${window.hlx.codeBasePath}/styles/asianpaints.css`);
+  }
   const main = doc.querySelector('main');
   if (main) {
     decorateMain(main);

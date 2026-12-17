@@ -1,7 +1,8 @@
 /*
  * Learnings panel for Experience Workspace (a library plugin).
  * Shows the learnings that fit the page being edited, marks the ones already on the page, and asks the
- * assistant to apply one. The learnings themselves are read, as the signed-in author, from the site's
+ * assistant to apply one, or to roll back one already applied. The learnings themselves are read, as the
+ * signed-in author, from the site's
  * DA content (/asianpaints/learnings.json), so no learning data lives in this code repository.
  */
 import DA_SDK from 'https://da.live/nx/utils/sdk.js';
@@ -31,6 +32,7 @@ async function connect() {
       daFetch: (url) => fetch(url.replace(/^https:\/\/admin\.da\.live\/source\/[^/]+\/[^/]+/, '')),
       setPrompt: (text) => { document.body.dataset.lastPrompt = text; },
       subscribeLiveDocument: (callback) => {
+        window.mockDocument = callback; // lets a local test change the page
         callback({ html: params.get('html') || '' });
         return () => {};
       },
@@ -44,6 +46,25 @@ function learningsFrom(data) {
     return data.data.map((row) => ({ ...row, match: String(row.match || '').split('\n').filter(Boolean) }));
   }
   return [];
+}
+
+/* Sends a prompt to the assistant; outside the assistant, copies it for the author to paste. */
+async function send(actions, prompt, button) {
+  if (typeof actions.setPrompt === 'function') {
+    actions.setPrompt(prompt, { autoSend: true });
+    button.textContent = 'Sent to the assistant';
+  } else {
+    await navigator.clipboard.writeText(prompt);
+    button.textContent = 'Prompt copied: paste it in the assistant';
+  }
+}
+
+function actionButton(className, label, onClick) {
+  const node = el('button', className, label);
+  node.type = 'button';
+  node.dataset.label = label;
+  node.addEventListener('click', () => onClick(node));
+  return node;
 }
 
 function fits(learning, path) {
@@ -83,18 +104,10 @@ function card(learning, actions) {
 
   const footer = el('div', 'actions');
   const applied = el('p', 'applied', '✓ Applied on this page');
-  const button = el('button', 'apply', 'Apply with assistant');
-  button.type = 'button';
-  button.addEventListener('click', async () => {
-    if (typeof actions.setPrompt === 'function') {
-      actions.setPrompt(learning.applyPrompt, { autoSend: true });
-      button.textContent = 'Sent to the assistant';
-    } else {
-      await navigator.clipboard.writeText(learning.applyPrompt);
-      button.textContent = 'Prompt copied: paste it in the assistant';
-    }
-  });
-  footer.append(applied, button);
+  const rollbackPrompt = learning.rollbackPrompt || `Roll back the "${learning.title}" learning on this page.`;
+  const apply = actionButton('apply', 'Apply with assistant', (node) => send(actions, learning.applyPrompt, node));
+  const rollback = actionButton('rollback', 'Roll back', (node) => send(actions, rollbackPrompt, node));
+  footer.append(applied, rollback, apply);
   item.append(footer);
   return item;
 }
@@ -103,7 +116,11 @@ function markApplied(html) {
   const text = (html || '').replace(/<[^>]+>/g, ' ').toLowerCase();
   root.querySelectorAll('.card').forEach((item) => {
     const marker = item.dataset.marker || '';
-    item.classList.toggle('is-applied', Boolean(marker) && text.includes(marker));
+    const isApplied = Boolean(marker) && text.includes(marker);
+    if (item.classList.contains('is-applied') !== isApplied) { // the page changed: offer the next action afresh
+      item.querySelectorAll('button').forEach((node) => { node.textContent = node.dataset.label; });
+    }
+    item.classList.toggle('is-applied', isApplied);
   });
 }
 

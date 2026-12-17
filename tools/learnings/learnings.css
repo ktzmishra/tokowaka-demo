@@ -106,7 +106,7 @@ body {
 .todo { margin: 0 0 10px; }
 .todo-label { font-weight: 700; }
 
-.actions { display: flex; align-items: center; }
+.actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 
 .apply {
   width: 100%;
@@ -122,6 +122,21 @@ body {
 
 .apply:hover { filter: brightness(0.92); }
 
+.rollback {
+  display: none;
+  flex: none;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  padding: 5px 12px;
+  background: #fff;
+  color: var(--accent);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.rollback:hover { background: #eef2ff; }
+
 .applied {
   display: none;
   margin: 0;
@@ -130,6 +145,7 @@ body {
 }
 
 .card.is-applied .applied { display: block; }
+.card.is-applied .rollback { display: block; }
 .card.is-applied .apply { display: none; }
 .card.is-applied { border-color: #b7e1cd; background: #f6fcf9; }
 

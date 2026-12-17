@@ -1,0 +1,136 @@
+/* Learnings panel: compact cards for a narrow editor panel, in the editor's quiet style. */
+:root {
+  --gray-50: #f8f8f8;
+  --gray-200: #e1e1e1;
+  --gray-600: #6e6e6e;
+  --gray-900: #1d1d1d;
+  --accent: #3b63fb;
+  --ab: #431a80;
+  --ab-bg: #f0e6ff;
+  --ai: #0d6b5e;
+  --ai-bg: #dff5f0;
+  --ok: #12805c;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 12px;
+  font: 13px/1.45 'adobe-clean', 'Source Sans Pro', -apple-system, system-ui, sans-serif;
+  color: var(--gray-900);
+  background: #fff;
+}
+
+.status,
+.note {
+  color: var(--gray-600);
+  font-size: 12px;
+}
+
+.header { margin-bottom: 10px; }
+
+.heading {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.page-types {
+  margin: 2px 0 0;
+  color: var(--gray-600);
+  font-size: 12px;
+}
+
+.cards {
+  display: grid;
+  gap: 10px;
+}
+
+.card {
+  border: 1px solid var(--gray-200);
+  border-radius: 10px;
+  padding: 12px;
+  background: #fff;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chip {
+  border-radius: 999px;
+  padding: 1px 8px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.chip.source.ab { color: var(--ab); background: var(--ab-bg); }
+.chip.source.ai { color: var(--ai); background: var(--ai-bg); }
+.chip.label { color: #8a5300; background: #fff3d6; }
+
+.title {
+  margin: 8px 0 4px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.result { margin: 0 0 6px; }
+
+.metric {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--ab);
+}
+
+.card:has(.chip.ai) .metric { color: var(--ai); }
+
+.thumb {
+  display: block;
+  width: 100%;
+  max-height: 110px;
+  object-fit: contain;
+  background: var(--gray-50);
+  border-radius: 8px;
+  margin: 4px 0 6px;
+}
+
+.detail {
+  margin: 0 0 6px;
+  color: var(--gray-600);
+  font-size: 12px;
+}
+
+.todo { margin: 0 0 10px; }
+.todo-label { font-weight: 700; }
+
+.actions { display: flex; align-items: center; }
+
+.apply {
+  width: 100%;
+  border: 0;
+  border-radius: 999px;
+  padding: 7px 12px;
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.apply:hover { filter: brightness(0.92); }
+
+.applied {
+  display: none;
+  margin: 0;
+  color: var(--ok);
+  font-weight: 700;
+}
+
+.card.is-applied .applied { display: block; }
+.card.is-applied .apply { display: none; }
+.card.is-applied { border-color: #b7e1cd; background: #f6fcf9; }
+
+.note { margin-top: 12px; }

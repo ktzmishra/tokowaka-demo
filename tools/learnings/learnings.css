@@ -9,6 +9,8 @@
   --ab-bg: #f0e6ff;
   --ai: #0d6b5e;
   --ai-bg: #dff5f0;
+  --pub: #0b4f9c;
+  --pub-bg: #e2edfb;
   --ok: #12805c;
 }
 
@@ -69,6 +71,7 @@ body {
 
 .chip.source.ab { color: var(--ab); background: var(--ab-bg); }
 .chip.source.ai { color: var(--ai); background: var(--ai-bg); }
+.chip.source.pub { color: var(--pub); background: var(--pub-bg); }
 .chip.label { color: #8a5300; background: #fff3d6; }
 
 .title {
@@ -86,6 +89,7 @@ body {
 }
 
 .card:has(.chip.ai) .metric { color: var(--ai); }
+.card:has(.chip.pub) .metric { color: var(--pub); }
 
 .thumb {
   display: block;

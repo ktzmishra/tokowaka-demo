@@ -8,6 +8,7 @@
 import DA_SDK from 'https://da.live/nx/utils/sdk.js';
 
 const DATA_PATH = '/asianpaints/learnings.json';
+const SOURCE_CHIP = { 'A/B test': 'ab', 'Your publishing': 'pub' }; // any other source is an AI-answers learning
 const root = document.getElementById('learnings');
 
 function el(tag, className, text) {
@@ -82,7 +83,7 @@ function card(learning, actions) {
   item.dataset.id = learning.id;
 
   const chips = el('div', 'chips');
-  chips.append(el('span', `chip source ${learning.source === 'A/B test' ? 'ab' : 'ai'}`, learning.source));
+  chips.append(el('span', `chip source ${SOURCE_CHIP[learning.source] || 'ai'}`, learning.source));
   chips.append(el('span', 'chip label', learning.label));
   item.append(chips, el('h2', 'title', learning.title));
 
